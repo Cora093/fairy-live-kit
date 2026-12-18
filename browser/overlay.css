@@ -1,0 +1,50 @@
+/* 1920 × 1080 design units. The video layer is deliberately absent. */
+.live { --blue:#6dcfff; --warm:#ff9836; --accent:var(--blue); --ink:#eaf5ff; position:absolute; left:50%; top:50%; transform-origin:center; width:1920px;height:1080px;pointer-events:none;color:var(--ink);font:500 28px/1.3 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;overflow:hidden;text-align:left;isolation:isolate }
+.live *{box-sizing:border-box}
+.live[hidden],.live [hidden]{display:none!important}
+.live[data-phase="pause"]{--accent:#ffac50}
+.live[data-phase="done"]{--accent:#64f8c8}
+.live .tile{position:absolute;background:linear-gradient(112deg,rgba(9,17,42,.97),rgba(9,20,48,.90));border:2px solid #97c5ff57;box-shadow:0 12px 36px #04081b50,inset 0 1px #b3e5ff21;border-radius:17px}
+.live .mission{left:63px;top:57px;width:502px;padding:18px 24px 22px 28px}
+.live .mission:before{content:"";position:absolute;width:6px;left:0;top:24px;bottom:24px;border-radius:0 4px 4px 0;background:var(--accent);box-shadow:0 0 19px var(--accent)}
+.live .rowL{display:flex;align-items:center;gap:13px}
+.live .spread{justify-content:space-between}
+.live .status{color:var(--accent);font-size:23px;font-weight:800;letter-spacing:1px}
+.live .status i{display:inline-block;width:12px;height:12px;background:currentColor;box-shadow:0 0 14px currentColor;border-radius:50%;margin-right:12px;animation:pulseL 2.8s ease-in-out infinite}
+.live .code{font:600 21px/1 Consolas,monospace;letter-spacing:1px;color:#bfdaff}
+.live .topic{font-weight:800;font-size:32px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:10px 0 16px;letter-spacing:.5px}
+.live .count{white-space:nowrap;font:800 28px Consolas,monospace;color:white}
+.live .count span{color:#a4b9d9}
+.live .meter{height:8px;display:flex;gap:6px;transform:skewX(-21deg)}
+.live .meter i{height:100%;background:#344469;flex:1;border-radius:1px}
+.live .meter i.on{background:var(--accent);box-shadow:0 1px 9px #6dd6ff66}
+.live .queue{top:57px;right:63px;height:70px;display:flex;align-items:center;gap:19px;padding:0 23px}
+.live .queue strong{font-size:25px}
+.live .queue b{color:var(--warm);font:bold 29px Consolas,monospace;letter-spacing:1px}
+.live .sim{display:inline-flex;align-items:center;font-size:22px;font-weight:800;letter-spacing:2px;line-height:1.4;color:#ffba75}
+.live .sim:before{content:"";width:11px;height:11px;border:3px solid currentColor;margin-right:11px;transform:rotate(45deg)}
+.live .rule{width:2px;height:26px;background:#637ca5}
+.live .message{right:63px;bottom:86px;width:576px;min-height:134px;padding:18px 26px 21px 132px;border-radius:24px 24px 6px 24px;background:linear-gradient(108deg,#102e81f7,#101c46fa 33%,#09132bf0);box-shadow:0 8px 18px #04081b50}
+.live .message:after{content:"";position:absolute;right:21px;bottom:-3px;background:repeating-linear-gradient(90deg,var(--accent) 0 12px,transparent 12px 17px);width:62px;height:6px;transform:skewX(-25deg)}
+.live .speaker{color:var(--accent);font-weight:800;font-size:22px;letter-spacing:1.6px}
+.live .speaker span{font:500 19px Consolas,monospace;color:#adbfe4}
+.live .words{font-weight:700;font-size:28px;line-height:1.42;margin-top:6px;overflow-wrap:anywhere;white-space:pre-line;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.live .relay{position:absolute;width:92px;height:92px;left:19px;top:calc(50% - 46px);border-radius:50%;background:radial-gradient(ellipse,#2d77fe7a,#1048f724 63%,transparent 65%);display:flex;justify-content:center;align-items:center;gap:5px}
+.live .relay:before,.live .relay:after{content:"";position:absolute;inset:2px;border-radius:50%;border:3px solid var(--accent);border-color:var(--accent) transparent var(--accent) #7195ff70;animation:ringL 11s linear infinite}
+.live .relay:after{inset:10px;animation-duration:7s;animation-direction:reverse;border:1.5px dashed #8addff}
+.live .relay i{display:block;width:6px;height:35px;border-radius:5px;background:#e9faff;box-shadow:0 0 12px #60f5ff;animation:speakL .72s ease-in-out infinite alternate}
+.live .relay i:nth-child(1),.live .relay i:nth-child(5){height:13px;animation-delay:-.35s}
+.live .relay i:nth-child(2){height:29px;animation-delay:-.58s}
+.live .relay i:nth-child(4){height:25px;animation-delay:-.17s}
+.live .appearing{animation:arriveL .34s cubic-bezier(.2,.8,.24,1) both}
+.live[data-compact="true"] .mission{padding:14px 22px 14px 27px;width:422px}
+.live[data-compact="true"] .topic,.live[data-compact="true"] .meter,.live[data-compact="true"] .message{display:none}
+.live[data-compact="true"] .count{font-size:24px;margin:0}
+.live[data-compact="true"] .mainrow{margin-left:18px}
+.live[data-compact="true"] .mission{display:flex;align-items:center;justify-content:space-between}
+.live[data-compact="true"] .mission .code{margin-left:10px}
+@keyframes pulseL{50%{opacity:.48}}
+@keyframes ringL{to{transform:rotate(360deg)}}
+@keyframes speakL{to{transform:scaleY(.45)}}
+@keyframes arriveL{from{opacity:.12;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.live *,.live *:before,.live *:after{animation:none!important}}

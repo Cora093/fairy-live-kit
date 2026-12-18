@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Fairy Live · 本地控制台</title>
+<link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="overlay.css">
+<style>
+main{width:min(94%,1400px)}.studio{display:grid;grid-template-columns:340px 1fr;gap:24px}
+form{display:grid;gap:15px;background:#101c33;border:1px solid #274369;border-radius:10px;padding:22px}
+input,select,textarea{display:block;box-sizing:border-box;color:white;background:#091328;border:1px solid #334a70;padding:9px 12px;width:100%;resize:none;font:16px "Microsoft YaHei";border-radius:6px;margin-top:5px}
+label{color:#b2c8eb}input[type=checkbox]{display:inline;width:auto}small{color:#88a3c6}
+#feedback{color:#ffd398}#preview{position:relative;width:100%;aspect-ratio:16/9;background:repeating-conic-gradient(#26334c 0 25%, #152138 0 50%) center/32px 32px;border-radius:12px;overflow:hidden}
+.info{display:flex;align-items:center;justify-content:space-between;margin-top:15px}
+</style></head><body><main><header><h1>Fairy Live <small>手动控制台</small></h1><span class="badge">只更新本地叠加层 · 不操作 OBS</span></header>
+<div class="studio">
+<form id="form">
+<label>场景<select name="phase"><option value="ready">准备中</option><option value="running">任务进行中</option><option value="pause">暂时休息</option><option value="done">已完成</option></select></label>
+<label>任务名称<input name="title" required maxlength="10" value="今日委托"></label>
+<div class="group"><label>已完成<input type="number" name="done" min="0" max="20" required value="0"></label><label>总任务<input type="number" name="total" min="1" max="20" required value="3"></label><label>排队人数<input type="number" name="queue" min="0" max="999" required value="0"></label></div>
+<label>助手提示（可留空）<textarea rows="3" name="hint" maxlength="26" placeholder="仅显示您手动输入的内容"></textarea></label>
+<div class="group"><label><input type="checkbox" name="compact"> 精简模式</label><label><input type="checkbox" name="hidden"> 隐藏全部</label></div>
+<button class="primary">更新叠加层</button>
+</form>
+<div><div id="preview"></div><div class="info"><span id="feedback" role="status">正在读取本地状态…</span><a href="overlay.html" target="_blank">打开透明源 ↗</a></div>
+<p><small>右侧为已生效画面。任务进度与排队人数完全由本地手动填写。请勿输入真实身份、账号或密钥。精简模式隐藏任务名和助手。</small></p></div>
+</div></main><script src="overlay.js"></script><script src="control.js"></script></body></html>

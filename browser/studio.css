@@ -1,0 +1,18 @@
+*{box-sizing:border-box}body{color:#f5f8ff;background:radial-gradient(900px 570px at 29% 0,#13254e,transparent),#060b18;margin:0;min-width:1000px;font:15px/1.6 "Microsoft YaHei UI","Microsoft YaHei",sans-serif}
+main{width:min(96vw,max(980px,(100vh - 202px)*16/9),1664px);margin:auto}header,.controls,.group,.foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:85px}h1{margin:0;font:800 26px Arial,sans-serif;letter-spacing:-.6px}h1 small{font:500 16px "Microsoft YaHei";letter-spacing:1px;margin-left:16px;color:#b5c8e4;border-left:1px solid #334667;padding-left:19px}
+.brand{display:flex;gap:3.5px;width:42px;align-items:center;justify-content:center;transform:skewX(-12deg)}.brand i{width:5px;background:#77d4ff;height:12px;border-radius:3px}.brand i:nth-child(2){height:22px}.brand i:nth-child(3){height:34px}.brand i:nth-child(4){height:24px;background:#ff9943}.brand i:nth-child(5){background:#ff9943}
+button,.btn{font:600 14px/1.5 "Microsoft YaHei";cursor:pointer;background:#121f37;color:#c4d6ef;border:1px solid #2b4163;border-radius:8px;padding:8px 13px;white-space:nowrap;transition:.15s}
+button:hover,.btn:hover{color:white;background:#223d67}button[aria-pressed=true]{border-color:#6899f7;background:#1e396b;color:white}.primary{background:#325fed;border-color:#4775ff;color:white}.primary:hover{background:#4574ff}.badge{font-size:14px;color:#ffc083;margin-right:8px}
+.stage{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;overflow:hidden;background:#060b18;border-radius:12px;box-shadow:0 0 0 1px #345182,0 12px 36px #0003}
+.stage:fullscreen{background:#020610;border-radius:0;height:100vh;width:100vw}
+#city,#video,#canvas{position:absolute;margin:auto;inset:0;width:100%;height:100%;object-fit:contain;overflow:hidden}
+.train{animation:ride 31s linear infinite;animation-delay:-13s}
+@keyframes ride{0%{transform:translateX(-1600px)}100%{transform:translateX(2100px)}}
+@media(prefers-reduced-motion:reduce){.train{animation:none}}
+.stage.inspect #city,.stage.inspect #video{display:none}
+.stage.inspect{background:repeating-conic-gradient(#273550 0 25%, #16233c 0 50%) 50%/38px 38px}
+.controls{margin:19px 0 13px}.controls .group{gap:8px}#scenes{gap:4px;padding-left:10px;margin-left:4px;border-left:1px solid #334467}#scenes button{background:transparent;border:1px solid transparent;color:#9db3d4;padding:7px 12px}#scenes button:hover{color:white}#scenes button[aria-pressed=true]{color:#92d5ff;border-color:#36567d;background:#192c4e}
+.foot{font-size:13px;color:#899ebb;padding-bottom:16px}#state{color:#bbd3f6}
+dialog{width:580px;padding:28px;background:#101d36;color:#c7dafa;border:1px solid #4d6a9e;border-radius:14px}dialog::backdrop{background:#030712cc}dialog h2{margin:4px 0 12px;color:white;font-size:20px}dialog code,a{color:#92d4ff}dialog button{float:right}
+@media(max-width:1180px){.controls .group{gap:5px}button,.btn,#scenes button{padding:8px 10px}#scenes{gap:3px}}

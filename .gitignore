@@ -1,0 +1,12 @@
+# 构建产物、本地工具链与验证截图
+**/evidence/
+**/build/
+**/dist/
+**/sdk/
+**/tools/
+**/concepts/
+**/node_modules/
+*.log
+
+# 本机自定义品牌配置（格式见 obs-native/brand.example.json）
+obs-native/brand.local.json

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fairy Live　·　直播叠加层演示</title>
+<link rel="stylesheet" href="overlay.css"><link rel="stylesheet" href="studio.css"></head>
+<body><main>
+<header><div class="group"><div class="brand"><i></i><i></i><i></i><i></i><i></i></div><h1>Fairy Live <small>直播画面预演</small></h1></div>
+<div class="group"><span class="badge">本地模拟 · 未连接直播间</span><button id="help">接入说明</button><button id="expand">全屏 ⛶</button></div></header>
+<div id="stage" class="stage"><div id="city"></div><video id="video" loop muted playsinline hidden></video><div id="canvas"></div></div>
+<div class="controls">
+<div class="group"><button class="primary" id="auto">暂停轮播</button><div class="group" id="scenes"></div></div>
+<div class="group"><button id="compact" aria-pressed="false">精简</button><button id="check" aria-pressed="false">透明检查</button>
+<label for="file" class="btn">试放本机视频</label><input hidden id="file" type="file" accept="video/*"><button id="reset" hidden>还原</button></div>
+</div>
+<div class="foot"><span id="state" role="status"></span><span>背景仅供预览 · 文件留在本机 · 按 F 全屏</span></div>
+<dialog id="guide"><button id="close">关闭 ×</button><h2>在 OBS 里预览</h2>
+<p>添加浏览器源，勾选「本地文件」，选择同目录的 <b>simulation.html</b>。设为 1920 × 1080，建议 30 fps，放在主画面上方。</p>
+<p>浏览器源只有透明叠加层，带「模拟事件」标识。此处的城市、视频和控制按钮不会进入叠加层。</p>
+<h2>要从本地手动更新？</h2><p>在 live 目录运行 <code>node server.mjs</code>。在本机浏览器打开 <a href="http://127.0.0.1:17846/control.html">控制台</a>。将浏览器源切换到以下地址。</p>
+<code>http://127.0.0.1:17846/overlay.html</code>
+<p>控制台只更新网页，不控制 OBS。未连接游戏、平台、账号或 AI 服务。</p></dialog>
+</main>
+<script src="overlay.js"></script><script src="skyline.js"></script><script src="demo.js"></script>
+</body></html>
